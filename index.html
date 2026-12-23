@@ -32,6 +32,7 @@
     .logo-mark { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 14px; background: var(--brand); color: #171b19; font-size: 20px; }
     .logo small { display: block; color: var(--muted); font-size: 10px; letter-spacing: 2px; text-transform: uppercase; font-weight: 600; }
     .links { display: flex; align-items: center; gap: 28px; color: var(--muted); font-size: 14px; }
+    .menu-toggle { display: none; border: 1px solid var(--line); background: var(--surface); color: var(--text); border-radius: 12px; padding: 9px 12px; font-size: 18px; cursor: pointer; }
     .links a:hover { color: var(--brand); }
     .btn { border: 0; display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 13px 20px; border-radius: 999px; background: var(--brand); color: #171b19; font-weight: 700; cursor: pointer; transition: transform .2s,filter .2s; }
     .btn:hover { transform: translateY(-3px); filter: brightness(1.08); }
@@ -94,8 +95,12 @@
     @media(max-width:520px) {
       .container { width: min(100% - 28px,1120px); }
       .nav { min-height: 66px; }
-      .links { gap: 12px; }
-      .links a:nth-child(2) { display: none; }
+      .nav { position: relative; }
+      .menu-toggle { display: inline-flex; align-items: center; justify-content: center; }
+      .links { display: none; position: absolute; top: calc(100% + 8px); left: 0; right: 0; padding: 14px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); box-shadow: 0 14px 35px #0006; flex-direction: column; align-items: stretch; gap: 4px; font-size: 14px; }
+      .links.open { display: flex; }
+      .links a { padding: 10px 12px; border-radius: 10px; }
+      .links a:hover { background: color-mix(in srgb, var(--brand) 14%, transparent); }
       .logo { font-size: 14px; }
       .hero { padding: 42px 0 58px; }
       .hero-photo,.hero-photo img { height: 290px; min-height: 290px; }
@@ -114,7 +119,8 @@
   <header class="topbar">
     <nav class="nav container" aria-label="Main navigation">
       <a class="logo" href="#home"><span class="logo-mark">H</span><span>Hearth &amp; Honey<small>Neighbourhood café</small></span></a>
-      <div class="links"><a href="#home">Home</a><a href="#menu">Menu</a><a href="#about">Our Story</a><a href="#visit">Visit</a></div>
+      <div class="links" id="siteLinks"><a href="#home">Home</a><a href="#menu">Menu</a><a href="#about">Our Story</a><a href="#visit">Visit</a></div>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="siteLinks">☰</button>
       <a class="btn" href="#visit">Find Us <span>↗</span></a>
     </nav>
   </header>
@@ -181,6 +187,24 @@
   </div>
 
   <script>
+    const navLinks = document.getElementById("siteLinks");
+    const menuToggle = document.getElementById("menuToggle");
+    function closeMobileMenu() {
+      navLinks.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "Open navigation");
+      menuToggle.textContent = "☰";
+    }
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
+      menuToggle.textContent = isOpen ? "×" : "☰";
+    });
+    navLinks.querySelectorAll("a").forEach(link => link.addEventListener("click", closeMobileMenu));
+    document.addEventListener("keydown", event => { if (event.key === "Escape") closeMobileMenu(); });
+    window.addEventListener("resize", () => { if (window.innerWidth > 520) closeMobileMenu(); });
+
     const defaults = { brand: '#d58a55', bg: '#171b19', surface: '#222925', text: '#f7f3eb', muted: '#b9c0b9' };
     const panel = document.getElementById('customizerPanel');
     const toggle = document.getElementById('customizerToggle');
