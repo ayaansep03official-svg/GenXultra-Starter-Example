@@ -30,7 +30,7 @@
     .links a:hover,.footer-links a:hover { color:var(--brand); }
     .menu-toggle { display:none; width:44px; height:44px; place-items:center; border:1px solid var(--line); border-radius:12px; background:var(--surface); cursor:pointer; }
     .menu-icon,.menu-icon::before,.menu-icon::after { display:block; width:18px; height:2px; border-radius:2px; background:var(--text); content:""; transition:transform .18s ease-out; }
-    .menu-icon { position:relative; } .menu-icon::before { position:absolute; transform:translateY(-6px); } .menu-icon::after { position:absolute; transform:translateY(6px); }
+    .menu-icon { position:relative; } .menu-icon::before { position:absolute; transform:translateY(-6px); } .menu-icon::after { position:absolute; transform:translateY(6px); } .menu-toggle.is-open .menu-icon { background:transparent; } .menu-toggle.is-open .menu-icon::before { transform:rotate(45deg); } .menu-toggle.is-open .menu-icon::after { transform:rotate(-45deg); }
     .btn { min-height:46px; display:inline-flex; align-items:center; justify-content:center; gap:9px; padding:11px 20px; border:1px solid var(--brand); border-radius:999px; background:var(--brand); color:#171b19; font-weight:700; text-decoration:none; cursor:pointer; transition:background-color .18s ease-out,border-color .18s ease-out,transform .18s ease-out; }
     .btn:hover { background:color-mix(in srgb,var(--brand) 86%,white); border-color:color-mix(in srgb,var(--brand) 86%,white); transform:translateY(-1px); }
     .btn-outline { background:transparent; color:var(--text); border-color:var(--line); }
@@ -196,17 +196,17 @@
       navLinks.classList.remove("open");
       menuToggle.setAttribute("aria-expanded", "false");
       menuToggle.setAttribute("aria-label", "Open navigation");
-      menuToggle.textContent = "☰";
+      menuToggle.classList.remove("is-open");
     }
     menuToggle.addEventListener("click", () => {
       const isOpen = navLinks.classList.toggle("open");
       menuToggle.setAttribute("aria-expanded", String(isOpen));
       menuToggle.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
-      menuToggle.textContent = isOpen ? "×" : "☰";
+      menuToggle.classList.toggle("is-open", isOpen);
     });
     navLinks.querySelectorAll("a").forEach(link => link.addEventListener("click", closeMobileMenu));
     document.addEventListener("keydown", event => { if (event.key === "Escape") closeMobileMenu(); });
-    window.addEventListener("resize", () => { if (window.innerWidth > 520) closeMobileMenu(); });
+    window.addEventListener("resize", () => { if (window.innerWidth > 820) closeMobileMenu(); });
 
     const defaults = { brand: '#d58a55', bg: '#171b19', surface: '#222925', text: '#f7f3eb', muted: '#b9c0b9' };
     const panel = document.getElementById('customizerPanel');
